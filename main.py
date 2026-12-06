@@ -40,6 +40,12 @@ def main():
     if "\n" in text or "\r" in text:
         print("gate failure: entry must be a single line", file=sys.stderr)
         sys.exit(1)
+    if text != text.strip():
+        print(
+            "gate failure: entry has leading or trailing whitespace",
+            file=sys.stderr,
+        )
+        sys.exit(1)
     if any((ord(ch) < 32 and ch != "\t") or ord(ch) == 127 for ch in text):
         print("gate failure: entry contains control characters", file=sys.stderr)
         sys.exit(1)
